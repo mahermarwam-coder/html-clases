@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+
+<html>
+
+
+<head>
+    <title>Lucky Number Generator</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+    <title>Lucky Number Generator</title>
+   <style>
+      body {
+         margin: 0;
+         min-height: 100vh;
+         box-sizing: border-box;
+         padding: 20px;
+         font-family: Arial, sans-serif;
+         background-color: #9bdae0;
+         color: #333;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         text-align: center;
+         font-size: 32px;
+      }
+
+      h1, h2, h3 {
+         color: #222;
+      }
+
+      button {
+         padding: 10px 16px;
+         border: none;
+         border-radius: 6px;
+         background-color: #2563eb;
+         color: white;
+         cursor: pointer;
+      }
+
+      #dice {
+         font-size: 160px;
+         line-height: 1.2;
+         cursor: pointer;
+      }
+   </style>
+</head>
+
+
+
+
+<body>
+<div>
+
+        click on the Number...
+    </div>
+    <div id="dice" onclick="StopStart()"></div>
+
+    <script>
+
+        var dices = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣"]
+
+        var Stopped = true;
+
+        function change() {
+            var random = Math.floor(Math.random() * 6);
+            dice.innerHTML = dices[random];
+
+        }
+
+        function StopStart() {
+            if (Stopped) {
+                Stopped = false
+                t = setInterval(change, 100)
+
+
+            } else {
+                clearInterval(t)
+                Stopped = true;
+
+            }
+
+
+        }
+
+        window.onload = function () {
+            dice = document.getElementById("dice");
+            StopStart();
+        }
+
+
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+
+
+
+</html>
