@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+ <title>Todays Date</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+    <title>Lucky Number Generator</title>
+   <style>
+      body {
+         margin: 0;
+         min-height: 100vh;
+         box-sizing: border-box;
+         padding: 20px;
+         font-family: Arial, sans-serif;
+         background-color: #9bdae0;
+         color: #333;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         text-align: center;
+         font-size: 32px;
+      }
+
+      h1, h2, h3 {
+         color: #222;
+      }
+
+      button {
+         padding: 10px 16px;
+         border: none;
+         border-radius: 6px;
+         background-color: #2563eb;
+         color: white;
+         cursor: pointer;
+      }
+
+      #dice {
+         font-size: 160px;
+         line-height: 1.2;
+         cursor: pointer;
+      }
+   </style>
+
+
+
+</head>
+
+
+
+<body>
+ <h1>Digital Date Displayer</h1>
+
+    <div id="MyDateDisplay" onload="showtime()"></div>
+
+
+    <script>
+
+        function showtime() {
+            var date = new Date();
+            var Y = date.getFullYear();
+            var m = date.getMonth() + 1;
+            var d = date.getDate();
+            var h = date.getHours();
+            var min = date.getMinutes();
+            var s = date.getSeconds();
+            var session = "AM";
+
+            if (h > 12) {
+                h = h - 12;
+                session = "PM";
+            }
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
+            s = (s < 10) ? "0" + s : s;
+
+            var time = Y + "-" + m + "-" + d + " " + h + ":" + min + ":" + s + " " + session;
+            
+            document.getElementById("MyDateDisplay").innerText = time;
+            setTimeout(showtime, 1000);
+        }
+
+        showtime();
+    </script>
+
+</body>
+
+
+
+
+
+
+</html>
